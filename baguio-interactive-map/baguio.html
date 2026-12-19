@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Baguio Interactive Map</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="baguio.css">
+</head>
+<body>
+
+    <p class="tagline">City of Pines</p>
+    <h1>BAGUIO INTERACTIVE MAP</h1>
+    <p class="subtitle">The Summer Capital of the Philippines. Click a picture to visit a tourist spot.</p>
+
+    <!-- clickable picture cards for each tourist spot -->
+    <div class="cards">
+        <div class="spot-card" onclick="showPlace(0)">
+            <img src="images/burnham-park.jpg" alt="Burnham Park" />
+            <p>BURNHAM PARK</p>
+        </div>
+        <div class="spot-card" onclick="showPlace(1)">
+            <img src="images/mines-view-park.jpg" alt="Mines View Park" />
+            <p>MINES VIEW PARK</p>
+        </div>
+        <div class="spot-card" onclick="showPlace(2)">
+            <img src="images/the-mansion.jpg" alt="The Mansion" />
+            <p>THE MANSION</p>
+        </div>
+        <div class="spot-card" onclick="showPlace(3)">
+            <img src="images/wright-park.jpg" alt="Wright Park" />
+            <p>WRIGHT PARK</p>
+        </div>
+        <div class="spot-card" onclick="showPlace(4)">
+            <img src="images/baguio-cathedral.jpg" alt="Baguio Cathedral" />
+            <p>BAGUIO CATHEDRAL</p>
+        </div>
+        <div class="spot-card" onclick="showPlace(5)">
+            <img src="images/camp-john-hay.jpg" alt="Camp John Hay" />
+            <p>CAMP JOHN HAY</p>
+        </div>
+    </div>
+
+    <!-- big picture inside a window -->
+    <div class="map">
+        <div class="window-bar">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <p id="barTitle">Baguio City</p>
+        </div>
+
+        <!-- shows all the spots when the page opens -->
+        <div class="gallery" id="gallery">
+            <img src="images/burnham-park.jpg" alt="Burnham Park" onclick="showPlace(0)" />
+            <img src="images/mines-view-park.jpg" alt="Mines View Park" onclick="showPlace(1)" />
+            <img src="images/the-mansion.jpg" alt="The Mansion" onclick="showPlace(2)" />
+            <img src="images/wright-park.jpg" alt="Wright Park" onclick="showPlace(3)" />
+            <img src="images/baguio-cathedral.jpg" alt="Baguio Cathedral" onclick="showPlace(4)" />
+            <img src="images/camp-john-hay.jpg" alt="Camp John Hay" onclick="showPlace(5)" />
+        </div>
+
+        <!-- shows one spot when it is clicked -->
+        <img id="bigPhoto" class="big-photo" src="" alt="" />
+    </div>
+
+    <!-- information about the selected place (looks like a ticket) -->
+    <div class="ticket-shadow">
+        <div class="info" id="info">
+            <div class="ticket-main">
+                <h2 id="placeName">Welcome to Baguio!</h2>
+                <p id="placeTown">Summer Capital of the Philippines</p>
+                <p id="placeDesc">Choose a tourist spot from the pictures above.</p>
+                <input type="button" value="BACK TO BAGUIO" onclick="showBaguio()" />
+            </div>
+            <div class="ticket-stub">
+                <p class="stub-label">SPOT NO.</p>
+                <p class="stub-number" id="spotNumber">00</p>
+                <p class="stub-label">BAGUIO CITY</p>
+                <p class="stub-small">ADMIT ONE</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // list of tourist spots in Baguio
+        var places = [
+            {
+                name: "Burnham Park",
+                town: "City Center",
+                image: "images/burnham-park.jpg",
+                desc: "A park in the middle of the city named after Daniel Burnham, the American architect who planned Baguio. Visitors can ride a boat on the lake, rent a bike or just relax under the pine trees."
+            },
+            {
+                name: "Mines View Park",
+                town: "Mines View",
+                image: "images/mines-view-park.jpg",
+                desc: "A view deck overlooking the mountains of Benguet and the old gold and copper mining areas. There are many souvenir shops and stalls selling local products nearby."
+            },
+            {
+                name: "The Mansion",
+                town: "Leonard Wood Road",
+                image: "images/the-mansion.jpg",
+                desc: "Built in 1908, it is the official summer residence of the President of the Philippines. Tourists usually take pictures in front of its big iron gate."
+            },
+            {
+                name: "Wright Park",
+                town: "Leonard Wood Road",
+                image: "images/wright-park.jpg",
+                desc: "A park across The Mansion with a long pool lined with pine trees called the Pool of Pines. It is also known for its horseback riding area."
+            },
+            {
+                name: "Baguio Cathedral",
+                town: "Session Road",
+                image: "images/baguio-cathedral.jpg",
+                desc: "Also called Our Lady of the Atonement Cathedral, this church sits on a hill near Session Road. It was finished in 1936 and served as an evacuation center during World War II."
+            },
+            {
+                name: "Camp John Hay",
+                town: "Loakan Road",
+                image: "images/camp-john-hay.jpg",
+                desc: "A former American military rest and recreation base that is now a pine forest with hotels, a golf course, walking trails and the Bell Amphitheater."
+            }
+        ];
+
+        // function that shows the picture and details of the selected place
+        function showPlace(number) {
+            var place = places[number];
+
+            document.getElementById("gallery").style.display = "none";
+            document.getElementById("bigPhoto").style.display = "block";
+            document.getElementById("bigPhoto").src = place.image;
+            document.getElementById("bigPhoto").alt = place.name;
+
+            document.getElementById("placeName").innerHTML = place.name;
+            document.getElementById("placeTown").innerHTML = place.town + ", Baguio City";
+            document.getElementById("placeDesc").innerHTML = place.desc;
+            document.getElementById("barTitle").innerHTML = place.name;
+            document.getElementById("spotNumber").innerHTML = "0" + (number + 1);
+
+            highlight(number);
+        }
+
+        // function that goes back to all the pictures of Baguio
+        function showBaguio() {
+            document.getElementById("gallery").style.display = "grid";
+            document.getElementById("bigPhoto").style.display = "none";
+
+            document.getElementById("placeName").innerHTML = "Welcome to Baguio!";
+            document.getElementById("placeTown").innerHTML = "Summer Capital of the Philippines";
+            document.getElementById("placeDesc").innerHTML = "Choose a tourist spot from the pictures above.";
+            document.getElementById("barTitle").innerHTML = "Baguio City";
+            document.getElementById("spotNumber").innerHTML = "00";
+
+            highlight(-1);
+        }
+
+        // function that highlights the clicked picture and replays the ticket animation
+        function highlight(number) {
+            var cards = document.getElementsByClassName("spot-card");
+
+            for (var i = 0; i < cards.length; i++) {
+                cards[i].classList.remove("active");
+            }
+            if (number >= 0) {
+                cards[number].classList.add("active");
+            }
+
+            var info = document.getElementById("info");
+            info.classList.remove("pop");
+            void info.offsetWidth;
+            info.classList.add("pop");
+        }
+
+        // show all of Baguio when the page loads
+        window.onload = showBaguio;
+    </script>
+
+</body>
+</html>
