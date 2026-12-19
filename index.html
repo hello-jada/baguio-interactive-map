@@ -13,7 +13,6 @@
     <h1>BAGUIO INTERACTIVE MAP</h1>
     <p class="subtitle">The Summer Capital of the Philippines. Click a picture to visit a tourist spot.</p>
 
-    <!-- clickable picture cards for each tourist spot -->
     <div class="cards">
         <div class="spot-card" onclick="showPlace(0)">
             <img src="repo/burnham-park.jpg" alt="Burnham Park" />
@@ -41,7 +40,6 @@
         </div>
     </div>
 
-    <!-- big picture inside a window -->
     <div class="map">
         <div class="window-bar">
             <span class="dot"></span>
@@ -50,7 +48,6 @@
             <p id="barTitle">Baguio City</p>
         </div>
 
-        <!-- shows all the spots when the page opens -->
         <div class="gallery" id="gallery">
             <img src="burnham-park.jpg" alt="Burnham Park" onclick="showPlace(0)" />
             <img src="mines-view-park.jpg" alt="Mines View Park" onclick="showPlace(1)" />
@@ -60,11 +57,9 @@
             <img src="camp-john-hay.jpg" alt="Camp John Hay" onclick="showPlace(5)" />
         </div>
 
-        <!-- shows one spot when it is clicked -->
         <img id="bigPhoto" class="big-photo" src="" alt="" />
     </div>
 
-    <!-- information about the selected place (looks like a ticket) -->
     <div class="ticket-shadow">
         <div class="info" id="info">
             <div class="ticket-main">
@@ -83,7 +78,7 @@
     </div>
 
     <script>
-        // list of tourist spots in Baguio
+
         var places = [
             {
                 name: "Burnham Park",
@@ -123,7 +118,6 @@
             }
         ];
 
-        // function that shows the picture and details of the selected place
         function showPlace(number) {
             var place = places[number];
 
@@ -141,7 +135,6 @@
             highlight(number);
         }
 
-        // function that goes back to all the pictures of Baguio
         function showBaguio() {
             document.getElementById("gallery").style.display = "grid";
             document.getElementById("bigPhoto").style.display = "none";
@@ -155,7 +148,6 @@
             highlight(-1);
         }
 
-        // function that highlights the clicked picture and replays the ticket animation
         function highlight(number) {
             var cards = document.getElementsByClassName("spot-card");
 
@@ -172,7 +164,7 @@
             info.classList.add("pop");
         }
 
-        // show all of Baguio when the page loads
+
         window.onload = showBaguio;
     </script>
 
